@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+    <!-- Tailwind CSS for modern, professional styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800 font-sans">
+
+    <!-- Header / Navigation Bar -->
+    <header class="bg-blue-600 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold flex items-center gap-2">
+                📄 AI Resume Builder <span class="text-xs bg-blue-800 px-2 py-1 rounded">v1.0</span>
+            </h1>
+            <nav class="flex gap-1 bg-blue-700 p-1 rounded-lg text-sm font-semibold">
+                <button onclick="switchTab('details')" class="tab-btn px-4 py-2 rounded-md bg-blue-600 text-white">1. My Details</button>
+                <button onclick="switchTab('projects-skills')" class="tab-btn px-4 py-2 rounded-md text-blue-100 hover:bg-blue-600">2. Projects & Skills</button>
+                <button onclick="switchTab('preview')" class="tab-btn px-4 py-2 rounded-md text-blue-100 hover:bg-blue-600">3. Resume Preview</button>
+                <button onclick="switchTab('saved')" class="tab-btn px-4 py-2 rounded-md text-blue-100 hover:bg-blue-600">4. Saved Versions</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-4xl mx-auto px-4 py-8">
+
+        <!-- ================= TAB 1: MY DETAILS ================= -->
+        <section id="tab-details" class="tab-content bg-white p-6 rounded-xl shadow-sm space-y-6">
+            <h2 class="text-2xl font-bold border-b pb-3 text-slate-900">📂 Resume Label & Education</h2>
+            <form id="details-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600 mb-1">Resume Version Label *</label>
+                    <input type="text" id="label" placeholder="e.g., SDE Internship v1" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600 mb-1">Professional Summary (Auto-generated or Manual)</label>
+                    <textarea id="summary" rows="3" placeholder="Click 'Generate Summary' under the next tab or type a brief summary..." class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"></textarea>
+                </div>
+                
+                <h3 class="text-lg font-semibold pt-4 text-slate-700">🎓 Education Information</h3>
+                
+                <!-- Explicit validation error banner -->
+                <div id="education-error" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative font-medium">
+                    ⚠️ Validation Error: Education end year cannot be earlier than start year.
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Institution/University *</label>
+                        <input type="text" id="institution" placeholder="e.g., GLA University" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Degree/Course *</label>
+                        <input type="text" id="degree" placeholder="e.g., B.Tech Computer Science" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">Start Year *</label>
+                        <input type="number" id="start_year" placeholder="e.g., 2026" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-600 mb-1">End Year *</label>
+                        <input type="number" id="end_year" placeholder="e.g., 2030" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+                </div>
+                
+                <div class="flex justify-end pt-4">
+                    <button type="button" onclick="switchTab('projects-skills')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-lg font-semibold shadow-sm transition">
+                        Next: Projects & Skills ➡️
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= TAB 2: PROJECTS & SKILLS ================= -->
+        <section id="tab-projects-skills" class="tab-content hidden bg-white p-6 rounded-xl shadow-sm space-y-6">
+            <h2 class="text-2xl font-bold border-b pb-3 text-slate-900">🛠️ Projects & Skills Evidence</h2>
+            
+            <form id="projects-skills-form" class="space-y-6">
+                <!-- Project Fields -->
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-700 mb-3">💻 Project Contribution</h3>
+                    <div class="space-y-4 bg-slate-50 p-4 rounded-lg border">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Project Title *</label>
+                            <input type="text" id="project_title" placeholder="e.g., AI Resume Builder" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Tools & Technologies used *</label>
+                            <input type="text" id="project_tools" placeholder="e.g., Python, Flask, SQLite, Tailwind" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">My Contribution *</label>
+                            <textarea id="project_contribution" rows="3" placeholder="e.g., Designed SQLite schema and built user-facing inputs in Flask." required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Verified Skills Fields -->
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-700 mb-1">🌟 Truthful & Verified Skills</h3>
+                    <p class="text-xs text-slate-500 mb-3">To build a truthful resume, you must provide proof/evidence for the skill listed below.</p>
+                    
+                    <div class="space-y-4 bg-slate-50 p-4 rounded-lg border">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Skill Name *</label>
+                            <input type="text" id="skill_name" placeholder="e.g., Python Programming" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-600 mb-1">Mandatory Verifiable Evidence *</label>
+                            <input type="text" id="skill_evidence" placeholder="e.g., Completed Coursera Python Certification (Cert ID: #987654) or GitHub link" required class="w-full p-2.5 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Assistive Actions -->
+                <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 flex flex-col md:flex-row gap-4 justify-between items-center">
+                    <div>
+                        <h4 class="font-bold text-blue-800 text-sm flex items-center gap-1.5">
+                            ✨ AI Assistant Mode <span class="bg-blue-200 text-blue-800 text-[10px] px-1.5 py-0.5 rounded font-mono font-normal">Labelled Mock AI</span>
+                        </h4>
+                        <p class="text-xs text-blue-600">Clicking this will automatically draft a professional, grounded summary based strictly on your input details!</p>
+                    </div>
+                    <button type="button" onclick="triggerMockAI()" class="w-full md:w-auto bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-bold shadow-sm transition">
+                        Draft Summary with AI
+                    </button>
+                </div>
+
+                <div class="flex justify-between pt-4">
+                    <button type="button" onclick="switchTab('details')" class="border hover:bg-slate-50 text-slate-600 px-6 py-2.5 rounded-lg font-semibold transition">
+                        ⬅️ Back to Details
+                    </button>
+                    <button type="button" onclick="saveResumeToServer()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-2.5 rounded-lg font-bold shadow-sm transition">
+                        💾 Save & Compile Resume
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= TAB 3: RESUME PREVIEW ================= -->
+        <section id="tab-preview" class="tab-content hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <h2 class="text-xl font-bold text-slate-900">📄 1-Page Compiled Output</h2>
+                <button onclick="window.print()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm px-4 py-2 rounded-lg font-semibold transition shadow-sm flex items-center gap-1.5">
+                    🖨️ Print / Download PDF
+                </button>
+            </div>
+
+            <!-- The Resume Sheet Container -->
+            <div id="resume-sheet" class="bg-white p-8 rounded-xl shadow-md border max-w-[800px] mx-auto min-h-[1050px] flex flex-col justify-between">
+                <!-- Header -->
+                <div class="text-center border-b-2 border-slate-900 pb-5">
+                    <h1 class="text-3xl font-black tracking-wide uppercase text-slate-900" id="preview-student-name">STUDENT NAME</h1>
+                    <p class="text-sm text-slate-500 font-medium mt-1">First-Year B.Tech Student | Verification Portfolio</p>
+                </div>
+
+                <!-- Professional Summary -->
+                <div class="mt-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Summary</h3>
+                    <p id="preview-summary" class="text-sm text-slate-700 leading-relaxed italic">Your professional profile summary will compile here...</p>
+                </div>
+
+                <!-- Education -->
+                <div class="mt-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Education</h3>
+                    <div class="flex justify-between items-start text-sm text-slate-800">
+                        <div>
+                            <p class="font-bold" id="preview-institution">Your University</p>
+                            <p class="text-slate-600" id="preview-degree">B.Tech Degree details</p>
+                        </div>
+                        <p class="font-semibold text-slate-600" id="preview-years">2026 - 2030</p>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                <div class="mt-6">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Key Engineering Projects</h3>
+                    <div class="text-sm text-slate-800 space-y-2">
+                        <div class="flex justify-between items-baseline font-bold">
+                            <p id="preview-project-title">Project Title</p>
+                            <p class="text-xs text-slate-600 bg-slate-100 px-2 py-0.5 rounded" id="preview-project-tools">Tools & Tech</p>
+                        </div>
+                        <p class="text-slate-700 leading-relaxed" id="preview-project-contribution">Detailed description of contributions made to this software application project...</p>
+                    </div>
+                </div>
+
+                <!-- Verified Skills Section -->
+                <div class="mt-6 flex-grow">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">Verified Professional Skills & Evidence</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="bg-slate-50 p-3 rounded border flex flex-col md:flex-row md:justify-between md:items-center gap-2">
+                            <div>
+                                <p class="text-sm font-bold text-slate-800" id="preview-skill-name">Skill Name</p>
+                                <p class="text-xs text-slate-600 italic">Verifiable Evidence:</p>
+                            </div>
+                            <p class="text-xs text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md font-mono" id="preview-skill-evidence">
+                                Link or proof details
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer (Signatures) -->
+                <div class="border-t border-slate-200 pt-6 mt-8 grid grid-cols-2 text-center text-xs text-slate-500 font-semibold uppercase">
+                    <div>
+                        <div class="h-12 border-b border-dashed border-slate-300 mx-auto w-32 mb-1"></div>
+                        <p>Student Signature</p>
+                    </div>
+                    <div>
+                        <div class="h-12 border-b border-dashed border-slate-300 mx-auto w-32 mb-1"></div>
+                        <p>Mentor Verification</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: SAVED VERSIONS ================= -->
+        <section id="tab-saved" class="tab-content hidden bg-white p-6 rounded-xl shadow-sm space-y-6">
+            <h2 class="text-2xl font-bold border-b pb-3 text-slate-900">🗄️ Saved Resume Records</h2>
+            <div id="saved-resumes-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Saved items will load dynamically here -->
+                <p class="text-slate-500 text-sm italic">Loading saved resume records...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UI Interaction Scripts -->
+    <script>
+        // Simple Tab Switcher Logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active states from header buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('text-blue-100', 'hover:bg-blue-600');
+            });
+
+            // Show target tab
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) targetTab.classList.remove('hidden');
+
+            // Find matching nav button to highlight
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase().includes(tabId)) {
+                    btn.classList.add('bg-blue-600', 'text-white');
+                    btn.classList.remove('text-blue-100', 'hover:bg-blue-600');
+                }
+            });
+        }
+
+        // Trigger our mock AI Assistive helper to populate summary
+        function triggerMockAI() {
+            const institution = document.getElementById('institution').value || "[Your University]";
+            const degree = document.getElementById('degree').value || "[Your Degree]";
+            const startYear = document.getElementById('start_year').value || "[Start Year]";
+            const endYear = document.getElementById('end_year').value || "[End Year]";
+            const projectTitle = document.getElementById('project_title').value || "[Your Project]";
+            const projectTools = document.getElementById('project_tools').value || "[Your Project Tools]";
+            const skillName = document.getElementById('skill_name').value || "[Your Verified Skill]";
+
+            // Crafting a fully dynamic, grounded summary without hallucinations
+            const aiSummary = `[Mock AI Assistant Output] First-year ${degree} student at ${institution} (${startYear}–${endYear}). Demonstrated hands-on engineering capabilities building '${projectTitle}' with tools including ${projectTools}. Verified skill proficiency in ${skillName} supported by documented project evidence.`;
+            
+            document.getElementById('summary').value = aiSummary;
+            alert("✨ AI Assist: Summary generated successfully from details!");
+        }
+
+        // Simple placeholder for saving (we will wire the Fetch requests in Step 5!)
+              // Connect the save button to Python SQLite API routes
+        async function saveResumeToServer() {
+            // Read values from form inputs
+            const label = document.getElementById('label').value;
+            const summary = document.getElementById('summary').value;
+            const institution = document.getElementById('institution').value;
+            const degree = document.getElementById('degree').value;
+            const startYear = document.getElementById('start_year').value;
+            const endYear = document.getElementById('end_year').value;
+            const projectTitle = document.getElementById('project_title').value;
+            const projectTools = document.getElementById('project_tools').value;
+            const projectContribution = document.getElementById('project_contribution').value;
+            const skillName = document.getElementById('skill_name').value;
+            const skillEvidence = document.getElementById('skill_evidence').value;
+
+            // Simple client-side check to alert immediately
+            if (!label || !institution || !degree || !startYear || !endYear || !projectTitle || !projectTools || !projectContribution || !skillName || !skillEvidence) {
+                alert("Please fill in all marked (*) required fields before compiling.");
+                return;
+            }
+
+            // Prepare JSON payload
+            const payload = {
+                label: label,
+                summary: summary,
+                institution: institution,
+                degree: degree,
+                start_year: startYear,
+                end_year: endYear,
+                project_title: projectTitle,
+                project_tools: projectTools,
+                project_contribution: projectContribution,
+                skill_name: skillName,
+                skill_evidence: skillEvidence
+            };
+
+            // Hide any previous error banners
+            document.getElementById('education-error').classList.add('hidden');
+
+            try {
+                // Post data to Flask backend route
+                const response = await fetch('/api/save_resume', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    // Show error in the red banner on Tab 1
+                    const errorMsg = result.error || "An error occurred.";
+                    const errorBanner = document.getElementById('education-error');
+                    errorBanner.innerText = `⚠️ ${errorMsg}`;
+                    errorBanner.classList.remove('hidden');
+                    
+                    // Switch back to Tab 1 so user can see the error
+                    switchTab('details');
+                    alert(`Save Failed: ${errorMsg}`);
+                } else {
+                    alert("🎉 Resume compiled and saved to SQLite successfully!");
+                    
+                    // Update the Live 1-Page Preview tab details immediately!
+                    document.getElementById('preview-student-name').innerText = "Vaishnavi Mittal"; // Your name for B.Tech CSE Viva!
+                    document.getElementById('preview-summary').innerText = summary || "No summary provided.";
+                    document.getElementById('preview-institution').innerText = institution;
+                    document.getElementById('preview-degree').innerText = degree;
+                    document.getElementById('preview-years').innerText = `${startYear} - ${endYear}`;
+                    document.getElementById('preview-project-title').innerText = projectTitle;
+                    document.getElementById('preview-project-tools').innerText = projectTools;
+                    document.getElementById('preview-project-contribution').innerText = projectContribution;
+                    document.getElementById('preview-skill-name').innerText = skillName;
+                    document.getElementById('preview-skill-evidence').innerText = skillEvidence;
+
+                    // Automatically switch to tab 3 to show the compile result
+                    switchTab('preview');
+                    
+                    // Refresh Saved Versions lists
+                    loadSavedResumes();
+                }
+            } catch (err) {
+                alert("Failed to connect to server backend: " + err);
+            }
+        }
+
+        // Fetch and render saved versions from SQLite
+        async function loadSavedResumes() {
+            const container = document.getElementById('saved-resumes-list');
+            container.innerHTML = '<p class="text-slate-500 text-sm italic">Loading saved resume records...</p>';
+
+            try {
+                const response = await fetch('/api/get_resumes');
+                const list = await response.json();
+
+                if (list.length === 0) {
+                    container.innerHTML = '<p class="text-slate-500 text-sm italic col-span-2">No saved resume versions found. Go save your first one!</p>';
+                    return;
+                }
+
+                container.innerHTML = '';
+                list.forEach(res => {
+                    const card = document.createElement('div');
+                    card.className = "bg-slate-50 p-4 rounded-lg border hover:shadow-md transition space-y-3";
+                    card.innerHTML = `
+                        <div class="flex justify-between items-start border-b pb-2">
+                            <h4 class="font-bold text-slate-800 text-base">${res.label}</h4>
+                            <span class="text-xs bg-slate-200 text-slate-700 px-2 py-0.5 rounded font-mono">ID: #${res.id}</span>
+                        </div>
+                        <p class="text-xs text-slate-600 line-clamp-2"><strong>Summary:</strong> ${res.summary || 'None'}</p>
+                        <p class="text-xs text-slate-600"><strong>Edu:</strong> ${res.degree} at ${res.institution} (${res.start_year}-${res.end_year})</p>
+                        <p class="text-xs text-slate-600"><strong>Skill:</strong> ${res.skill_name} (${res.skill_evidence})</p>
+                        <button onclick="loadVersionIntoPreview(${JSON.stringify(res).replace(/"/g, '&quot;')})" class="w-full bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold py-1.5 rounded transition">
+                            Load into Preview Tab 👁️
+                        </button>
+                    `;
+                    container.appendChild(card);
+                });
+            } catch (err) {
+                container.innerHTML = '<p class="text-red-500 text-sm">Failed to load saved versions.</p>';
+            }
+        }
+
+        // Helper function to re-preview an old saved card
+        function loadVersionIntoPreview(res) {
+            document.getElementById('preview-student-name').innerText = "Vaishnavi Mittal";
+            document.getElementById('preview-summary').innerText = res.summary || "";
+            document.getElementById('preview-institution').innerText = res.institution;
+            document.getElementById('preview-degree').innerText = res.degree;
+            document.getElementById('preview-years').innerText = `${res.start_year} - ${res.end_year}`;
+            document.getElementById('preview-project-title').innerText = res.project_title;
+            document.getElementById('preview-project-tools').innerText = res.project_tools;
+            document.getElementById('preview-project-contribution').innerText = res.project_contribution;
+            document.getElementById('preview-skill-name').innerText = res.skill_name;
+            document.getElementById('preview-skill-evidence').innerText = res.skill_evidence;
+            switchTab('preview');
+            alert(`Loaded Version: "${res.label}" to the Preview Tab!`);
+        }
+
+        // Load list when website opens
+        window.onload = function() {
+            loadSavedResumes();
+        };
+
+    </script>
+</body>
+</html>
